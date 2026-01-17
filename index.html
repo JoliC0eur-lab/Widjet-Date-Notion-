@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Carte romantique</title>
+
+    <!-- Police élégante -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            background: linear-gradient(135deg, #ffd6e8, #ffeef6);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .card {
+            background-color: #fff0f7;
+            border: 6px solid #c2185b;
+            border-radius: 25px;
+            padding: 40px 60px;
+            text-align: center;
+            box-shadow: 0 15px 30px rgba(194, 24, 91, 0.3);
+            max-width: 600px;
+            animation: fadeIn 2s ease;
+        }
+
+        .greeting {
+            font-size: 52px;
+            color: #8b004b;
+            margin-bottom: 20px;
+        }
+
+        .date {
+            font-size: 40px;
+            color: #b0125b;
+            margin-bottom: 25px;
+        }
+
+        .heart {
+            font-size: 45px;
+            color: #c2185b;
+            animation: heartbeat 1.5s infinite;
+        }
+
+        .footer {
+            margin-top: 20px;
+            font-size: 24px;
+            color: #7a003c;
+            opacity: 0.9;
+        }
+
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            25% { transform: scale(1.1); }
+            50% { transform: scale(1); }
+            75% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card">
+        <div class="greeting" id="greeting"></div>
+        <div class="date" id="date"></div>
+        <div class="heart">♥</div>
+        <div class="footer">Une douce pensée pour aujourd’hui</div>
+    </div>
+
+<script>
+    const weekdays = [
+        "Dimanche",
+        "Lundi",
+        "Mardi",
+        "Mercredi",
+        "Jeudi",
+        "Vendredi",
+        "Samedi"
+    ];
+
+    const today = new Date();
+    const hours = today.getHours();
+
+    const dayName = weekdays[today.getDay()];
+    const day = String(today.getDate()).padStart(2, '0');
+    const month = String(today.getMonth() + 1).padStart(2, '0');
+    const year = today.getFullYear();
+
+    const fullDate = `${dayName} ${day}/${month}/${year}`;
+
+    let greeting;
+    if (hours < 12) {
+        greeting = "Bon matin";
+    } else if (hours < 18) {
+        greeting = "Bonjour";
+    } else {
+        greeting = "Bonsoir";
+    }
+
+    document.getElementById("greeting").textContent = greeting;
+    document.getElementById("date").textContent = fullDate;
+</script>
+
+</body>
+</html>
